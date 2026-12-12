@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LlenaFácil Salud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Sprite de iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3 15.5a1.6 1.6 0 0 1 2.4-2L8 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M4 15h16M10 4v16" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v4M9 13v1M15 13v1M9.5 16.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5 M22 9v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.8 1.4L16 20.5l-3 1.5-3.8-7.6L4 19z" fill="#10302e" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="proto-bar">PROTOTIPO · Todos los datos son ficticios · No usar con pacientes reales</div>
+
+<header class="topbar">
+  <div class="read-progress" id="read-progress"></div>
+  <div class="topbar-inner">
+    <a href="#inicio" class="brand" aria-label="LlenaFácil Salud, ir al inicio">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#0f6b66"/>
+        <rect x="11" y="8" width="18" height="24" rx="3" fill="#fff"/>
+        <path d="M15 15h10M15 19.5h6" stroke="#9cc7c2" stroke-width="2" stroke-linecap="round"/>
+        <path d="M15.5 25.5l2.6 2.6 5.6-6" fill="none" stroke="#0f6b66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">LlenaFácil <span>Salud</span></span><small class="brand-sub">con agente IA</small></span>
+    </a>
+    <div class="seal" title="Promesa de privacidad del producto">
+      <svg class="i"><use href="#i-lock"/></svg>
+      Las fotos se borran al terminar · Datos cifrados
+    </div>
+    <nav class="topnav">
+      <a href="#sector" class="navlink navlink-quiet" data-nav="sector"><svg class="i"><use href="#i-grid"/></svg>Cambiar sector</a>
+      <a href="#recetas" class="navlink" data-nav="recetas"><svg class="i"><use href="#i-book"/></svg>Mis recetas</a>
+      <div class="user">
+        <span class="avatar">AL</span>
+        <span class="user-text"><strong>Dra. Ana López</strong><small>Medicina general · Consultorio 4</small></span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- 0 · BIENVENIDA CON SCROLL + ELEGIR SECTOR -->
+  <section class="screen" data-screen="sector">
+
+    <!-- Portada -->
+    <header class="story-hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">LlenaFácil · Prototipo</p>
+          <h1>Escribes como siempre.<br><span>El sistema se llena solo.</span></h1>
+          <p class="tagline">Y solo te pregunta cuando duda. LlenaFácil es un agente de IA que convierte los formularios que llenas a mano en datos digitales listos para usar.</p>
+          <div class="row-gap">
+            <button type="button" class="btn btn-primary btn-lg js-scroll" data-target="story-how">Ver cómo funciona</button>
+            <button type="button" class="btn btn-ghost js-scroll" data-target="story-sectors">Ir directo a elegir sector <svg class="i"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hv-paper">
+            <small>Ficha de atención</small>
+            <span class="hand">Juan Pérez Rojas</span>
+            <span class="hand">40817562 · 45 años</span>
+            <span class="hand">Ansiedad generalizada</span>
+            <span class="hand">Sertralina 50mg 1 tab c/~</span>
+          </div>
+          <div class="hv-arrow"><svg class="i"><use href="#i-arrow"/></svg></div>
+          <div class="hv-card">
+            <div class="hv-row"><span>Paciente</span><b>Juan Pérez Rojas</b></div>
+            <div class="hv-row"><span>DNI</span><b class="mono">40817562</b></div>
+            <div class="hv-row"><span>CIE-10</span><b class="mono">F41.1 <i class="conf conf-alta">alta</i></b></div>
+            <div class="hv-row hv-doubt"><span>Tratamiento</span><b>¿Frecuencia? Confírmala</b></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="scroll-cue js-scroll" data-target="story-problem">Desliza para conocer el proyecto<span class="chev"></span></button>
+    </header>
+
+    <!-- El problema -->
+    <section class="story-sec" id="story-problem">
+      <div class="wrap">
+        <p class="eyebrow">El problema</p>
+        <h2>Atiendes en papel. Al final del turno, vuelves a escribirlo todo en la computadora.</h2>
+        <div class="problem-grid">
+          <div class="problem"><span class="pnum">2 veces</span><p>Cada dato se escribe dos veces: en la ficha y luego en el sistema.</p></div>
+          <div class="problem"><span class="pnum">~1.5 h</span><p>Toma pasar 12 fichas a mano al final de un turno (estimado del ejemplo).</p></div>
+          <div class="problem"><span class="pnum">Errores</span><p>Un DNI con un dígito de menos o una dosis mal leída pasa sin que nadie lo note.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona (scroll con panel fijo) -->
+    <section class="story-sec story-how" id="story-how">
+      <div class="wrap">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>Cinco pasos. Tú solo intervienes en uno.</h2>
+        <div class="scrolly">
+          <div class="scrolly-stage">
+            <div class="stage s1" id="stage">
+              <div class="stage-photo">
+                <div class="stage-paper" id="stage-paper"></div>
+                <div class="cam-frame"><i></i><i></i><i></i><i></i></div>
+                <div class="stage-scan"></div>
+                <span class="stage-chip chip-photo"><svg class="i"><use href="#i-camera"/></svg>Foto lista</span>
+                <span class="stage-chip chip-trash"><svg class="i"><use href="#i-trash"/></svg>Foto borrada</span>
+              </div>
+              <div class="stage-card">
+                <p class="label">Datos digitales</p>
+                <div class="srow"><span>Paciente</span><b><i class="sk"></i><em class="sv">Juan Pérez Rojas</em></b></div>
+                <div class="srow"><span>DNI</span><b class="mono"><i class="sk"></i><em class="sv">40817562</em> <i class="ok-tag">8 dígitos ✓</i></b></div>
+                <div class="srow"><span>Edad</span><b><i class="sk short"></i><em class="sv">45</em></b></div>
+                <div class="srow"><span>Funciones vitales</span><b class="mono"><i class="sk"></i><em class="sv">PA 125/80 · FC 98 · T° 36.7</em></b></div>
+                <div class="srow"><span>Diagnóstico</span><b><i class="sk"></i><em class="sv">Trastorno de ansiedad generalizada</em></b></div>
+                <div class="srow srow-cie"><span>CIE-10</span><b class="mono"><i class="sk short"></i><em class="sv">F41.1</em> <i class="conf conf-alta">Confianza alta</i></b></div>
+                <div class="srow srow-tto"><span>Tratamiento</span><b><i class="sk"></i><em class="sv tto-doubt">Sertralina 50 mg, 1 tab c/ ?</em><em class="sv tto-ok">Sertralina 50 mg, 1 tab c/24 h</em></b></div>
+                <div class="bubble"><svg class="i"><use href="#i-alert"/></svg>No pude leer bien la frecuencia de la dosis. Confírmala.</div>
+                <div class="saved"><svg class="i"><use href="#i-check"/></svg>Guardado en la historia clínica (prueba)</div>
+              </div>
+            </div>
+          </div>
+          <ol class="scrolly-steps">
+            <li class="sstep active" data-step="1"><span class="sstep-n">1</span><h3>Tomas una foto</h3><p>Al terminar el turno fotografías tus fichas con el celular o las subes desde la computadora. Si una sale borrosa, te pide repetirla.</p></li>
+            <li class="sstep" data-step="2"><span class="sstep-n">2</span><h3>El agente lee tu letra</h3><p>Pasa a texto el nombre, el DNI, la edad, el diagnóstico y el tratamiento, tal como los escribiste.</p></li>
+            <li class="sstep" data-step="3"><span class="sstep-n">3</span><h3>Sugiere códigos y valida</h3><p>Propone el código CIE-10 del diagnóstico con su nivel de confianza. Revisa que el DNI tenga 8 dígitos y que la edad tenga sentido.</p></li>
+            <li class="sstep sstep-you" data-step="4"><span class="sstep-n">4</span><h3>Te pregunta solo cuando duda</h3><p>Si no puede leer algo, como la frecuencia de una dosis, lo marca en amarillo y te muestra el recorte de tu letra. Nunca adivina. Este es el único paso donde intervienes.</p></li>
+            <li class="sstep" data-step="5"><span class="sstep-n">5</span><h3>Lo registra por ti</h3><p>Descargas un Excel, o dejas que el agente llene la historia clínica campo por campo, con tu confirmación antes de guardar. Al terminar, las fotos se borran.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confianza -->
+    <section class="story-sec" id="story-trust">
+      <div class="wrap">
+        <p class="eyebrow">Por qué puedes confiar</p>
+        <h2>La última palabra es siempre tuya.</h2>
+        <div class="trust-grid">
+          <div class="trust"><span class="trust-icon amber"><svg class="i"><use href="#i-alert"/></svg></span><h3>Nunca adivina</h3><p>Si duda en una dosis o un dato, te lo pregunta. No inventa lo que no pudo leer.</p></div>
+          <div class="trust"><span class="trust-icon"><svg class="i"><use href="#i-hand"/></svg></span><h3>Tú confirmas antes de guardar</h3><p>Cada paciente se guarda solo cuando lo apruebas. Puedes pausar o tomar el control en cualquier momento.</p></div>
+          <div class="trust"><span class="trust-icon green"><svg class="i"><use href="#i-lock"/></svg></span><h3>Fotos borradas, datos cifrados</h3><p>Las fotos se eliminan al terminar. Los datos viajan cifrados.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Antes y después -->
+    <section class="story-sec" id="story-time">
+      <div class="wrap">
+        <p class="eyebrow">Antes y después</p>
+        <h2>12 fichas de consulta externa</h2>
+        <div class="card block compare story-compare">
+          <div class="bar-row"><span class="bar-label">A mano</span><span class="bar"><span class="bar-fill bar-slow" style="width:100%"></span></span><span class="bar-val">~1.5 horas</span></div>
+          <div class="bar-row"><span class="bar-label">Con LlenaFácil</span><span class="bar"><span class="bar-fill bar-fast" style="width:9%"></span></span><span class="bar-val strong">~8 min</span></div>
+          <p class="muted">Tiempo que vuelve a tus pacientes: más de 1 hora por turno (estimado del ejemplo).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elegir sector -->
+    <section class="story-sec story-sectors" id="story-sectors">
+      <div class="wrap sector">
+        <div class="sector-head">
+          <p class="eyebrow">Empieza</p>
+          <h2>¿Dónde trabajas?</h2>
+          <p class="tagline">Elige tu sector para ver el prototipo.</p>
+        </div>
+        <div class="sectors">
+          <a href="#inicio" class="sector-card is-live" id="sector-salud">
+            <span class="sector-icon"><svg class="i"><use href="#i-health"/></svg></span>
+            <span class="pill pill-on">Disponible</span>
+            <h3>Salud</h3>
+            <p>Fichas de atención, recetas e historias clínicas.</p>
+            <p class="sector-who">Para médicos, enfermeros y psicólogos</p>
+            <span class="sector-cta">Entrar <svg class="i"><use href="#i-arrow"/></svg></span>
+          </a>
+          <button type="button" class="sector-card is-soon" data-sector="Finanzas" aria-disabled="true">
+            <span class="sector-icon"><svg class="i"><use href="#i-receipt"/></svg></span>
+            <span class="pill pill-soon">Próximamente</span>
+            <h3>Finanzas</h3>
+            <p>Facturas, boletas y recibos escritos a mano.</p>
+            <p class="sector-who">Para contadores y pequeños negocios</p>
+            <span class="sector-cta">En desarrollo</span>
+          </button>
+          <button type="button" class="sector-card is-soon" data-sector="Educativo" aria-disabled="true">
+            <span class="sector-icon"><svg class="i"><use href="#i-cap"/></svg></span>
+            <span class="pill pill-soon">Próximamente</span>
+            <h3>Educativo</h3>
+            <p>Fichas de matrícula, registros de notas y asistencia.</p>
+            <p class="sector-who">Para docentes y secretarías escolares</p>
+            <span class="sector-cta">En desarrollo</span>
+          </button>
+        </div>
+        <p class="seal-inline sector-seal"><svg class="i"><use href="#i-lock"/></svg>En todos los sectores: las fotos se borran al terminar · Datos cifrados</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- 1 · INICIO -->
+  <section class="screen" data-screen="inicio">
+    <div class="wrap home">
+      <div class="home-hero">
+        <p class="eyebrow">Sábado 12 de diciembre · Turno mañana</p>
+        <h1>Hola, Dra. López</h1>
+        <p class="tagline">Escribes como siempre. El sistema se llena solo.<br>Y solo te pregunta cuando duda.</p>
+      </div>
+      <div class="home-grid">
+        <div class="card today">
+          <div class="today-top">
+            <div>
+              <p class="label">Tu día</p>
+              <p class="today-count"><span class="big">12</span> fichas por registrar</p>
+              <p class="muted">Consulta externa · atendidas entre 8:00 y 12:30</p>
+            </div>
+            <div class="paper-stack" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <a href="#subir" class="btn btn-primary btn-xl">Registrar fichas de hoy <svg class="i"><use href="#i-arrow"/></svg></a>
+          <p class="seal-inline"><svg class="i"><use href="#i-lock"/></svg>Las fotos se borran al terminar · Datos cifrados</p>
+        </div>
+        <div class="home-side">
+          <div class="card mini">
+            <p class="label">Ayer</p>
+            <p class="mini-value">9 fichas registradas</p>
+            <p class="muted"><svg class="i"><use href="#i-clock"/></svg> 1 h 05 min ahorrados</p>
+          </div>
+          <a href="#recetas" class="card mini link-card">
+            <p class="label">Receta lista para hoy</p>
+            <p class="mini-value">Ficha de consulta externa</p>
+            <p class="muted">Usada 8 veces · Ver mis recetas →</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SUBIR -->
+  <section class="screen" data-screen="subir">
+    <div class="wrap">
+      <div class="screen-head">
+        <p class="eyebrow">Paso 1 de 4 · Fotos</p>
+        <h2>Sube las fotos de tus fichas</h2>
+        <p class="muted">Una foto por ficha. Revisamos la calidad antes de leerlas.</p>
+      </div>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Zona para arrastrar fotos">
+        <svg class="i i-xl"><use href="#i-upload"/></svg>
+        <p class="drop-title">Arrastra aquí las fotos de tus fichas</p>
+        <p class="muted">JPG o PNG · también puedes tomarlas con el celular</p>
+        <div class="row-gap">
+          <button class="btn btn-secondary" id="btn-pick">Elegir fotos</button>
+          <button class="btn btn-secondary" id="btn-camera"><svg class="i"><use href="#i-camera"/></svg>Usar cámara</button>
+        </div>
+      </div>
+      <div class="upload-result" id="upload-result" hidden>
+        <div class="upload-bar">
+          <p id="upload-status"><strong>11 de 12</strong> listas · 1 necesita otra foto</p>
+          <div class="row-gap">
+            <button class="btn btn-ghost" id="btn-reset-upload">Quitar todas</button>
+            <a href="#propuesta" class="btn btn-primary" id="btn-continue-upload">Continuar <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PROPUESTA -->
+  <section class="screen" data-screen="propuesta">
+    <div class="wrap">
+      <div class="screen-head">
+        <p class="eyebrow">Paso 2 de 4 · Propuesta del agente</p>
+        <h2>Detecté 12 formatos de atención de consulta externa</h2>
+        <p class="muted">Así las voy a procesar. Puedes aceptar o cambiar algo antes de empezar.</p>
+      </div>
+      <div class="card block">
+        <p class="label">Campos que encontré en cada ficha</p>
+        <div class="chips" id="field-chips">
+          <span class="chip">Paciente</span><span class="chip">DNI</span><span class="chip">Edad</span><span class="chip">Sexo</span><span class="chip">N.º de historia clínica</span>
+          <span class="chip">Motivo de consulta</span><span class="chip">Tiempo de enfermedad</span><span class="chip">Funciones vitales</span>
+          <span class="chip">Diagnóstico</span><span class="chip">Código CIE-10</span><span class="chip">Tipo de Dx (P/D/R)</span><span class="chip">Tratamiento</span><span class="chip">Próxima cita</span>
+        </div>
+        <p class="source-note">Campos según el contenido mínimo del formato de consulta externa de la Norma Técnica de la Historia Clínica del MINSA (NT 022-MINSA/DGSP-V.02) y el tipo de diagnóstico de la hoja HIS. Ficha de ejemplo, sin logos oficiales.</p>
+      </div>
+      <div class="card block">
+        <p class="label">Lo que haré</p>
+        <ol class="flow">
+          <li class="node"><span class="node-dot">1</span><strong>Leer</strong><small>Paso la letra a texto</small></li>
+          <li class="edge" aria-hidden="true"><span></span></li>
+          <li class="node"><span class="node-dot">2</span><strong>Sugerir CIE-10</strong><small>A partir del diagnóstico</small></li>
+          <li class="edge" aria-hidden="true"><span></span></li>
+          <li class="node"><span class="node-dot">3</span><strong>Validar</strong><small>DNI, edad, signos vitales, dosis</small></li>
+          <li class="edge" aria-hidden="true"><span></span></li>
+          <li class="node node-you"><span class="node-dot">4</span><strong>Revisar</strong><small>Tú, solo donde dudo</small></li>
+          <li class="edge" aria-hidden="true"><span></span></li>
+          <li class="node"><span class="node-dot">5</span><strong>Registrar</strong><small>Descarga o historia clínica</small></li>
+        </ol>
+      </div>
+      <div class="card block compare">
+        <p class="label">Tiempo estimado para 12 fichas</p>
+        <div class="bar-row"><span class="bar-label">A mano</span><span class="bar"><span class="bar-fill bar-slow" style="width:100%"></span></span><span class="bar-val">~1.5 horas</span></div>
+        <div class="bar-row"><span class="bar-label">Con LlenaFácil</span><span class="bar"><span class="bar-fill bar-fast" style="width:9%"></span></span><span class="bar-val strong">~8 min</span></div>
+      </div>
+      <div class="actions-end">
+        <button class="btn btn-secondary" id="btn-change">Cambiar algo</button>
+        <a href="#procesando" class="btn btn-primary btn-lg">Hacerlo así <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <aside class="drawer" id="drawer" hidden>
+      <div class="drawer-panel" role="dialog" aria-labelledby="drawer-title">
+        <div class="drawer-head"><h3 id="drawer-title">Cambiar la propuesta</h3><button class="icon-btn" id="drawer-close" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <p class="label">Campos a leer</p>
+        <label class="check"><input type="checkbox" id="f-paciente" checked> Paciente, DNI, edad, sexo</label>
+        <label class="check"><input type="checkbox" id="f-hc" checked> N.º de historia clínica</label>
+        <label class="check"><input type="checkbox" id="f-motivo" checked> Motivo y tiempo de enfermedad</label>
+        <label class="check"><input type="checkbox" id="f-vitales" checked> Funciones vitales</label>
+        <label class="check"><input type="checkbox" id="f-dx" checked> Diagnóstico y tipo (P/D/R)</label>
+        <label class="check"><input type="checkbox" id="f-cie" checked> Código CIE-10</label>
+        <label class="check"><input type="checkbox" id="f-tto" checked> Tratamiento</label>
+        <label class="check"><input type="checkbox" id="f-cita" checked> Próxima cita</label>
+        <label class="check"><input type="checkbox" id="f-antec"> Antecedentes personales y familiares</label>
+        <label class="check"><input type="checkbox" id="f-examen"> Examen físico (texto libre)</label>
+        <p class="label">Tipo de ficha</p>
+        <select id="f-tipo" class="input"><option>Consulta externa</option><option>Psicología</option><option>Enfermería · control</option></select>
+        <button class="btn btn-primary btn-block" id="drawer-save">Guardar cambios</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 4 · PROCESANDO -->
+  <section class="screen" data-screen="procesando">
+    <div class="wrap processing">
+      <div class="scan-stage" aria-hidden="true">
+        <div class="scan-paper" id="scan-paper"></div>
+        <div class="scan-line"></div>
+      </div>
+      <div class="proc-side">
+        <p class="eyebrow">Paso 3 de 4 · Procesando</p>
+        <h2>Leyendo tus 12 fichas</h2>
+        <ul class="proc-steps" id="proc-steps">
+          <li data-i="0"><span class="st"></span>Revisando calidad</li>
+          <li data-i="1"><span class="st"></span>Leyendo la letra</li>
+          <li data-i="2"><span class="st"></span>Sugiriendo códigos</li>
+          <li data-i="3"><span class="st"></span>Validando</li>
+        </ul>
+        <p class="muted" id="proc-note">Esto toma unos segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · REVISIÓN -->
+  <section class="screen" data-screen="revision">
+    <div class="wrap">
+      <div class="review-head">
+        <div>
+          <p class="eyebrow">Paso 4 de 4 · Revisión ficha por ficha</p>
+          <h2 id="rv-title">Ficha 3 de 12</h2>
+        </div>
+        <a href="#salida" class="btn btn-ghost" id="btn-to-summary">Ir al resumen <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="segments" id="rv-segments" aria-label="Progreso de revisión"></div>
+      <div class="review-grid">
+        <div class="review-photo">
+          <p class="label">Foto de la ficha</p>
+          <div class="paper-holder" id="rv-paper"></div>
+        </div>
+        <form class="review-form card" id="rv-form" autocomplete="off"></form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · SALIDA -->
+  <section class="screen" data-screen="salida">
+    <div class="wrap">
+      <div class="screen-head">
+        <p class="eyebrow">Listo para registrar</p>
+        <h2 id="out-summary">12 fichas revisadas · 1 pendiente</h2>
+      </div>
+      <div class="notice notice-amber" id="out-warning">
+        <svg class="i"><use href="#i-alert"/></svg>
+        <p><strong>Falta confirmar la dosis de Juan Pérez antes de subir.</strong> No adivino dosis: necesito que tú la confirmes.</p>
+        <button class="btn btn-amber" id="btn-confirm-now">Confirmar ahora</button>
+      </div>
+      <div class="notice notice-green" id="out-ok" hidden>
+        <svg class="i"><use href="#i-check"/></svg>
+        <p><strong>Todo confirmado.</strong> Las 12 fichas están listas para registrarse.</p>
+      </div>
+      <div class="out-grid">
+        <div class="card out-card">
+          <p class="opt">Opción A</p>
+          <h3><svg class="i"><use href="#i-download"/></svg>Descargar</h3>
+          <ul class="out-list">
+            <li><svg class="i"><use href="#i-sheet"/></svg><span><strong>Excel / CSV</strong> con una fila por paciente</span></li>
+            <li><svg class="i"><use href="#i-file"/></svg><span><strong>PDF por ficha</strong> con la foto y los datos digitados</span></li>
+          </ul>
+          <button class="btn btn-secondary btn-block js-fake-download">Descargar archivos</button>
+        </div>
+        <div class="card out-card locked" id="out-b" aria-disabled="true">
+          <p class="opt">Opción B <span class="lock-badge" id="lock-badge"><svg class="i"><use href="#i-lock"/></svg>Bloqueada</span></p>
+          <h3><svg class="i"><use href="#i-robot"/></svg>Registrarlo por mí</h3>
+          <ul class="out-list">
+            <li><span>El agente abre tu historia clínica y llena cada paciente campo por campo.</span></li>
+            <li><span>Te pide confirmar antes de guardar cada uno.</span></li>
+          </ul>
+          <p class="lock-reason" id="lock-reason">Se activa cuando confirmes la dosis pendiente.</p>
+          <button class="btn btn-primary btn-block" id="btn-go-agent" disabled>Empezar registro <svg class="i"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal" id="dose-modal" hidden>
+      <div class="modal-panel" role="dialog" aria-labelledby="dose-title">
+        <div class="drawer-head"><h3 id="dose-title">Confirmar dosis · Juan Pérez Rojas</h3><button class="icon-btn" id="dose-close" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div id="dose-modal-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · AGENTE -->
+  <section class="screen" data-screen="agente">
+    <div class="wrap wide agent">
+      <aside class="agent-side card">
+        <div class="agent-status">
+          <span class="pill pill-live" id="ag-pill"><span class="pulse"></span>Registrando</span>
+          <p class="ag-count" id="ag-count">Paciente 2 de 12</p>
+          <p class="muted" id="ag-name">Juan Pérez Rojas</p>
+        </div>
+        <ol class="ag-steps" id="ag-steps">
+          <li>Abrir historia clínica</li>
+          <li>Filiación</li>
+          <li>Enfermedad actual y funciones vitales</li>
+          <li>Diagnóstico y CIE-10</li>
+          <li>Tratamiento y próxima cita</li>
+          <li>Confirmar y guardar</li>
+        </ol>
+        <div class="ag-log">
+          <p class="label">Guardados</p>
+          <ul id="ag-log"></ul>
+        </div>
+        <div class="ag-controls">
+          <button class="btn btn-secondary" id="btn-pause"><svg class="i"><use href="#i-pause"/></svg><span>Pausar</span></button>
+          <button class="btn btn-secondary" id="btn-control"><svg class="i"><use href="#i-hand"/></svg><span>Tomar el control</span></button>
+        </div>
+      </aside>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url"><svg class="i"><use href="#i-lock"/></svg>hce-prueba.local/atencion/nueva</span>
+          <span class="test-tag">Historia clínica (prueba)</span>
+        </div>
+        <div class="browser-view" id="bv">
+          <div class="watermark" aria-hidden="true">PRUEBA</div>
+          <div class="hc">
+            <div class="hc-head">
+              <div><p class="hc-sys">Sistema de historia clínica · entorno de prueba</p><h4>Registro de atención · Consulta externa</h4></div>
+              <span class="hc-badge">Historia clínica (prueba)</span>
+            </div>
+            <div class="hc-grid">
+              <label class="hc-field span2">Apellidos y nombres<input id="hc-nombre" readonly></label>
+              <label class="hc-field">DNI<input id="hc-dni" readonly></label>
+              <label class="hc-field">N.º historia clínica<input id="hc-hc" readonly></label>
+              <label class="hc-field">Edad<input id="hc-edad" readonly></label>
+              <label class="hc-field">Sexo<input id="hc-sexo" readonly></label>
+              <label class="hc-field">Fecha de atención<input id="hc-fecha" value="12/12/2026" readonly class="prefilled"></label>
+              <label class="hc-field">Profesional<input id="hc-prof" value="Dra. Ana López" readonly class="prefilled"></label>
+              <label class="hc-field span3">Motivo de consulta<input id="hc-motivo" readonly></label>
+              <label class="hc-field">Tiempo de enfermedad<input id="hc-tiempo" readonly></label>
+              <label class="hc-field span4">Funciones vitales<input id="hc-vitales" readonly></label>
+              <label class="hc-field span2">Diagnóstico<input id="hc-dx" readonly></label>
+              <label class="hc-field">CIE-10<input id="hc-cie" readonly></label>
+              <label class="hc-field">Tipo de diagnóstico<input id="hc-tipo" readonly></label>
+              <label class="hc-field span3">Tratamiento<textarea id="hc-tto" rows="2" readonly></textarea></label>
+              <label class="hc-field">Próxima cita<input id="hc-cita" readonly></label>
+            </div>
+            <div class="hc-actions"><button type="button" class="hc-save" id="hc-save">Guardar atención</button></div>
+            <div class="hc-toast" id="hc-toast" hidden><svg class="i"><use href="#i-check"/></svg><span></span></div>
+          </div>
+          <svg class="fake-cursor" id="fake-cursor" aria-hidden="true"><use href="#i-cursor"/></svg>
+          <div class="confirm-bar" id="confirm-bar" hidden>
+            <p><strong id="cb-text">¿Guardar a Juan Pérez?</strong><small>Revisa los datos del formulario antes de guardar.</small></p>
+            <div class="row-gap">
+              <button class="btn btn-secondary" id="cb-fix">Corregir algo</button>
+              <button class="btn btn-primary" id="cb-ok"><svg class="i"><use href="#i-save"/></svg><span>Confirmar y guardar</span></button>
+            </div>
+          </div>
+          <div class="control-banner" id="control-banner" hidden>
+            <p><svg class="i"><use href="#i-hand"/></svg><strong>Tienes el control.</strong> El agente se detuvo. Puedes editar el formulario.</p>
+            <button class="btn btn-primary" id="btn-return">Devolver al agente</button>
+          </div>
+          <div class="confirm-bar done-banner" id="done-banner" hidden>
+            <p><strong>12 de 12 pacientes guardados en la historia clínica (prueba)</strong><small>Nadie se guardó sin tu confirmación o tu permiso.</small></p>
+            <a href="#comprobante" class="btn btn-primary">Ver comprobante <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="agent-after" id="agent-after" hidden>
+          <p id="after-text">3 de 12 guardados. ¿Sigo con los demás sin preguntarte?</p>
+          <div class="row-gap">
+            <button class="btn btn-secondary" id="btn-fast">Guardar los 9 restantes sin preguntar</button>
+            <a href="#comprobante" class="btn btn-primary" id="btn-to-receipt">Ver comprobante <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · COMPROBANTE -->
+  <section class="screen" data-screen="comprobante">
+    <div class="wrap narrow receipt">
+      <div class="receipt-head">
+        <span class="done-mark"><svg class="i"><use href="#i-check"/></svg></span>
+        <p class="eyebrow">Comprobante · 12/12/2026 · 12:58</p>
+        <h2>Devolviste 1 hora y 20 min a tus pacientes</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-n">12</span><span class="stat-l">fichas registradas</span></div>
+        <div class="stat"><span class="stat-n">2</span><span class="stat-l">datos corregidos por ti</span></div>
+        <div class="stat"><span class="stat-n">3</span><span class="stat-l">alertas encontradas</span></div>
+        <div class="stat"><span class="stat-n">9<small> min</small></span><span class="stat-l">tiempo total</span></div>
+      </div>
+      <div class="card block">
+        <p class="label">Alertas encontradas</p>
+        <ul class="alert-list">
+          <li><span class="tag tag-amber">Foto</span>Ficha 8 · Elena Chávez: foto borrosa, se volvió a tomar</li>
+          <li><span class="tag tag-red">Validador</span>Ficha 4 · Lucía Torres: DNI con 7 dígitos, corregido</li>
+          <li><span class="tag tag-amber">Dosis</span>Ficha 3 · Juan Pérez: frecuencia ilegible, confirmada por ti</li>
+        </ul>
+      </div>
+      <div class="assurances">
+        <p><svg class="i"><use href="#i-trash"/></svg><span><strong>Fotos borradas</strong> de nuestros servidores a las 12:58</span></p>
+        <p><svg class="i"><use href="#i-save"/></svg><span><strong>Receta guardada para la próxima vez</strong> · Ficha de consulta externa</span></p>
+      </div>
+      <div class="actions-end">
+        <button class="btn btn-secondary js-fake-download"><svg class="i"><use href="#i-download"/></svg>Comprobante PDF</button>
+        <button class="btn btn-secondary js-fake-download"><svg class="i"><use href="#i-sheet"/></svg>Excel / CSV</button>
+        <a href="#inicio" class="btn btn-primary" id="btn-home">Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · RECETAS -->
+  <section class="screen" data-screen="recetas">
+    <div class="wrap">
+      <div class="screen-head">
+        <p class="eyebrow">Automatizaciones guardadas</p>
+        <h2>Mis recetas</h2>
+        <p class="muted">Cada receta recuerda cómo es una ficha y adónde van sus datos. La próxima vez solo subes las fotos.</p>
+      </div>
+      <div class="recipes">
+        <article class="card recipe">
+          <div class="recipe-top"><span class="recipe-icon"><svg class="i"><use href="#i-file"/></svg></span><span class="pill">Usada 8 veces</span></div>
+          <h3>Ficha de consulta externa</h3>
+          <p class="muted">Filiación · Motivo · Funciones vitales · Diagnóstico · CIE-10 · Tipo Dx · Tratamiento · Próxima cita</p>
+          <p class="recipe-meta">Salida: historia clínica (prueba) · Último uso: hoy, 12/12/2026</p>
+          <a href="#subir" class="btn btn-primary btn-block">Usar esta receta</a>
+        </article>
+        <article class="card recipe">
+          <div class="recipe-top"><span class="recipe-icon"><svg class="i"><use href="#i-file"/></svg></span><span class="pill">Usada 3 veces</span></div>
+          <h3>Ficha de psicología</h3>
+          <p class="muted">Paciente · DNI · Motivo · Impresión diagnóstica · CIE-10 · Plan</p>
+          <p class="recipe-meta">Salida: Excel / CSV · Último uso: 04/12/2026</p>
+          <a href="#subir" class="btn btn-secondary btn-block">Usar esta receta</a>
+        </article>
+        <article class="card recipe recipe-new">
+          <span class="recipe-icon"><svg class="i"><use href="#i-plus"/></svg></span>
+          <h3>Nueva receta</h3>
+          <p class="muted">Sube 2 o 3 fotos de un tipo de ficha nuevo y el agente propone los campos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Menú de presentación -->
+<button class="menu-fab" id="menu-fab" aria-expanded="false" aria-controls="menu-panel"><svg class="i"><use href="#i-grid"/></svg>Pantallas <kbd>M</kbd></button>
+<nav class="menu-panel" id="menu-panel" hidden aria-label="Saltar a pantalla">
+  <p class="label">Saltar a pantalla</p>
+  <ol id="menu-list"></ol>
+  <p class="menu-hint"><kbd>←</kbd> <kbd>→</kbd> pantalla anterior / siguiente · <a href="#" id="menu-reset">Reiniciar demo</a></p>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

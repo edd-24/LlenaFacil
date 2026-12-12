@@ -1,97 +1,47 @@
-# LlenaFácil Salud · Prototipo visual
+# LlenaFácil Educativo · Perú (MINEDU / SIAGIE)
 
-> "Escribes como siempre. El sistema se llena solo. Y solo te pregunta cuando duda."
+> **"Evalúas en papel. Los agentes arman tu registro listo. Y solo te preguntan cuando dudan."**
 
-Bosquejo navegable. **Sin backend, sin IA, sin base de datos.** Todos los pacientes, DNI y la historia clínica son **ficticios**.
+Prototipo funcional del **sector educativo peruano** listo para conectar con un backend de API de IA (`POST /api/analyze`). Incluye detección real de nitidez de imágenes, validación normativa MINEDU/RENIEC, **exportación real a CSV (SIAGIE), Word (`.doc`) y PDF**, y manifiesto de **Community Panel para Deska**.
 
-## Cómo abrirlo
+Todos los estudiantes, DNI y códigos SIAGIE del lote de demostración son **100% ficticios**.
+
+## Cómo abrirlo en navegador
 
 ```bash
-cd D:\LLENAFACIL
-python -m http.server 8000
+cd prototipo
+python3 -m http.server 8000
 ```
 
-Abre <http://localhost:8000> en Chrome o Edge (pantalla de 1280 px o más). Empieza en la pantalla para elegir sector. Desde el encabezado, **Cambiar sector** vuelve a ella.
-
-Las fuentes vienen de Google Fonts. Si no hay internet, se usan las fuentes del sistema y todo sigue funcionando.
+Abre <http://localhost:8000>. También puedes cargar esta misma carpeta (`prototipo/`) directamente como **Community Panel** en Deska gracias a `panel.json`.
 
 ## Recorrido de la demo (~90 segundos)
 
-0. **Bienvenida con scroll**: baja con la rueda del mouse. Verás la portada, el problema, cómo funciona en 5 pasos (el panel de la izquierda cambia mientras bajas), por qué confiar y antes/después. Al final, en **Elegir sector**, clic en **Salud**. Finanzas y Educativo aparecen como "Próximamente" y solo muestran un aviso.
-1. **Inicio**: clic en **Registrar fichas de hoy**.
-2. **Subir fichas**: clic en la zona punteada (o en **Usar cámara**). Aparecen 12 miniaturas. En la ficha 8 (borrosa), clic en **Volver a tomar**. Luego clic en **Continuar**.
-3. **Propuesta**: (opcional) **Cambiar algo**. Clic en **Hacerlo así**.
-4. **Procesando**: espera unos 5 segundos. Avanza solo.
-5. **Revisión, ficha 3 (Juan Pérez)**: muestra la dosis dudosa. Clic en **Saltar** (queda pendiente).
-   **Ficha 4 (Lucía Torres)**: muestra la alerta "DNI con 7 dígitos". Escribe un dígito más (ej. `72345190`) y clic en **Confirmar ficha**.
-   Luego clic en **Ir al resumen**.
-6. **Elegir salida**: la opción B está bloqueada. Clic en **Confirmar ahora**, elige `c/24 h` y la opción B se activa. Clic en **Empezar registro**.
-7. **Agente en vivo**: el cursor llena el formulario. Clic en **Confirmar y guardar Juan Pérez**. Puedes probar **Pausar** y **Tomar el control**. Después de 3 pacientes, clic en **Guardar los 9 restantes sin preguntar** y luego en **Ver comprobante**.
-8. **Comprobante**: clic en **Volver al inicio**.
-9. **Mis recetas**: desde el encabezado.
+0. **Cómo funciona (`#bienvenida`)**: baja con la rueda del mouse para ver el problema docente en Perú, el flujo de los 4 agentes coordinados y el antes/después. Clic en **Empezar con mis registros**.
+1. **Inicio (`#inicio`)**: clic en **Subir registros de hoy**.
+2. **Subir registros (`#subir`)**: sube fotos reales de tu equipo/cámara **o** haz clic en **Cargar 12 fichas demo (Perú)**. En la ficha 8 (borrosa), clic en **Volver a tomar**. Luego **Continuar al plan de agentes**.
+3. **Plan de agentes (`#propuesta`)**: (opcional) abre **Cambiar campos** para activar/desactivar columnas reales que afectan revisión y exportación. Clic en **Ejecutar agentes**.
+4. **Agentes trabajando (`#procesando`)**: muestra la coordinación paso a paso (`Agente Inspector` → `Agente Lector` → `Agente Validador` → `Agente Generador`) y avanza solo.
+5. **Revisión humana (`#revision`)**:
+   - **Estudiante 3 (Juan Pérez Rojas)**: nota de `C2 (Lectura)` tachada. Clic en **Saltar** (queda pendiente) o confírmala ahí mismo.
+   - **Estudiante 4 (Lucía Torres Vega)**: el Agente Validador marca **"DNI con 7 dígitos (RENIEC/SIAGIE)"**. Completa a 8 dígitos (ej. `72345190`) y clic en **Confirmar registro**.
+   - Clic en **Ir a entregables**.
+6. **Entregables y portal (`#salida`)**:
+   - Si dejaste la duda de Juan pendiente, clic en **Confirmar ahora** y elige la nota real (ej. `14 (A)`).
+   - **Opción A · MVP**: descarga **archivos reales** en **Excel / CSV (SIAGIE)**, **Word (`.doc`)** y **PDF oficial**.
+   - **Opción B · Beta**: prueba la captura asistida paso a paso en **SIAGIE (entorno de prueba)** con **Pausar** y **Tomar el control**.
+7. **Comprobante (`#comprobante`)**: auditoría dinámica con totales reales, alertas resueltas y descarga de Comprobante PDF.
+8. **Mis plantillas (`#plantillas`)**: plantillas peruanas guardadas (Evaluación EBR, Asistencia SIAGIE y Matrícula EBR).
 
-## Enlaces por pantalla
+## Atajos de presentación
 
-| Pantalla | Enlace |
-|---|---|
-| Elegir sector (pantalla de entrada) | `#sector` |
-| Inicio | `#inicio` |
-| Subir fichas | `#subir` |
-| Propuesta del agente | `#propuesta` |
-| Procesando | `#procesando` |
-| Revisión ficha por ficha | `#revision` |
-| Elegir salida | `#salida` |
-| Agente en vivo | `#agente` |
-| Comprobante | `#comprobante` |
-| Mis recetas | `#recetas` |
-
-Ejemplo: `http://localhost:8000/#revision`
-
-`#agente` solo se abre si ya confirmaste la dosis pendiente en `#salida`. Si no, te devuelve a esa pantalla.
-
-## Atajos para presentar
-
-- Botón **Pantallas** (abajo a la derecha) o tecla **M**: abre el menú para saltar a cualquier pantalla.
+- Botón **Pantallas** (abajo a la derecha) o tecla **M**: salta a cualquier pantalla.
 - **← / →**: pantalla anterior / siguiente.
-- **Reiniciar demo** (dentro del menú): vuelve todo al estado inicial.
+- **Reiniciar demo** (dentro del menú): vuelve al estado inicial.
+- Botón **Modo demo / API IA** (en el encabezado): permite configurar la URL HTTPS del backend de IA sin tocar código.
 
-## Archivos
+## Normativa educativa peruana de referencia
 
-```
-index.html        las 10 pantallas
-css/styles.css    estilos
-js/data.js        12 pacientes ficticios
-js/app.js         navegación, validador y animaciones
-```
-
-## Casos de la demo
-
-| Ficha | Paciente | Caso |
-|---|---|---|
-| 3 | Juan Pérez Rojas | Dosis de sertralina sin frecuencia legible. Nunca se adivina: la profesional la confirma. |
-| 4 | Lucía Torres Vega | DNI con 7 dígitos. El validador lo marca. |
-| 8 | Elena Chávez Paredes | Foto borrosa al subir. |
-
-## De dónde sale la ficha de ejemplo
-
-La ficha manuscrita y los campos que lee el agente siguen el **contenido mínimo del formato de consulta externa** de la *Norma Técnica de la Historia Clínica de los Establecimientos del Sector Salud* del MINSA (N.T. N.º 022-MINSA/DGSP-V.02, 2005):
-
-- Filiación: apellidos y nombres, DNI, edad, sexo, N.º de historia clínica
-- Fecha y hora de la atención
-- Enfermedad actual: motivo de consulta, tiempo de enfermedad
-- Funciones vitales: PA, FC, FR, T°, peso, talla
-- Diagnóstico con código CIE-10
-- Tratamiento: medicamento, presentación, dosis, frecuencia y vía
-- Próxima cita
-- Firma, sello y colegiatura del profesional
-
-El **tipo de diagnóstico P / D / R** (presuntivo, definitivo, repetitivo) se toma de la hoja de registro diario HIS MINSA.
-
-Esa norma fue reemplazada en 2018 por la NTS N.º 139-MINSA/2018/DGAIN. No se pudo leer el texto de la NTS 139 (el PDF disponible es un escaneo), así que conviene revisarla antes de presentar.
-
-Solo se usa la estructura de campos. No hay logos ni nombres de instituciones reales. Los pacientes, los DNI y los números de historia clínica son inventados.
-
-Fuentes:
-- Norma Técnica de la Historia Clínica (NT 022-MINSA/DGSP-V.02): https://www.cmp.org.pe/wp-content/uploads/2020/02/NTHC.pdf
-- Aprobación de la NTS 139-MINSA/2018/DGAIN (El Peruano): https://busquedas.elperuano.pe/api/visor_html/1626125-1
-- Guía de registro HIS MINSA: https://cdn.www.gob.pe/uploads/document/file/7500844/6380803-guia-de-registro-his.pdf
+- **RVM N.º 094-2020-MINEDU**: *Norma que regula la Evaluación de las Competencias de los Estudiantes de la Educación Básica* (escala literal `AD`, `A`, `B`, `C`, registro auxiliar y obligatoriedad de conclusión descriptiva en logro `C`).
+- **SIAGIE (MINEDU)**: validación de DNI peruano de 8 dígitos, código de estudiante, calificaciones por competencia y control de asistencia bimestral.
+- Solo se utiliza la estructura referencial de campos; no incluye logos oficiales ni datos de estudiantes reales.

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "llenafacil-educativo",
+  "name": "LlenaFácil Educativo",
+  "version": "1.0.0",
+  "description": "Agentes de IA que convierten registros escolares en papel (Perú · MINEDU) en CSV, Word, PDF y captura asistida.",
+  "author": "Equipo LlenaFácil",
+  "icon": "icon.svg",
+  "color": "#0f6b66",
+  "category": "productivity",
+  "permissions": ["notify"],
+  "sdk": 1,
+  "contributes": {
+    "panel": {
+      "entry": "index.html",
+      "scope": "workspace",
+      "size": {
+        "width": 980,
+        "height": 700
+      }
+    }
+  }
+}

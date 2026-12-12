@@ -1,82 +1,311 @@
-/* Datos de ejemplo. TODOS FICTICIOS: nombres, DNI y números de historia clínica inventados.
-   Estructura de la ficha basada en el contenido mínimo del formato de consulta externa de la
-   Norma Técnica de la Historia Clínica del MINSA (NT 022-MINSA/DGSP-V.02) y en el tipo de
-   diagnóstico P/D/R de la hoja HIS MINSA. Solo se toma la estructura de campos: sin logos ni marcas. */
+/* Datos de ejemplo · LlenaFácil Educativo (Perú · MINEDU / SIAGIE).
+   TODOS LOS DATOS SON FICTICIOS: nombres, DNI y códigos de estudiante inventados.
+   Estructura basada en el Registro Auxiliar de Evaluación de Competencias de la
+   Educación Básica Regular (RVM N.º 094-2020-MINEDU) y campos de registro SIAGIE. */
 
 const SCREENS = [
-  { id: 'sector',      name: 'Elegir sector' },
+  { id: 'bienvenida',  name: 'Cómo funciona' },
   { id: 'inicio',      name: 'Inicio' },
-  { id: 'subir',       name: 'Subir fichas' },
-  { id: 'propuesta',   name: 'Propuesta del agente' },
-  { id: 'procesando',  name: 'Procesando' },
-  { id: 'revision',    name: 'Revisión ficha por ficha' },
-  { id: 'salida',      name: 'Elegir salida' },
-  { id: 'agente',      name: 'Agente en vivo' },
+  { id: 'subir',       name: 'Subir registros' },
+  { id: 'propuesta',   name: 'Plan de agentes' },
+  { id: 'procesando',  name: 'Agentes trabajando' },
+  { id: 'revision',    name: 'Revisión humana' },
+  { id: 'salida',      name: 'Entregables y portal' },
+  { id: 'agente',      name: 'Captura en SIAGIE' },
   { id: 'comprobante', name: 'Comprobante' },
-  { id: 'recetas',     name: 'Mis recetas' },
+  { id: 'plantillas',  name: 'Mis plantillas' },
 ];
 
-const TIPO_DX = { P: 'Presuntivo', D: 'Definitivo', R: 'Repetitivo' };
+const COURSE_META = {
+  institucion: 'I.E. N.º 1048 José María Arguedas (Demo)',
+  ugel: 'UGEL 03 · Lima Metropolitana',
+  docente: 'Prof. Ana López Quispe',
+  cargo: 'Docente de Comunicación · 3.º Secundaria "B"',
+  nivel: 'Secundaria · EBR',
+  grado: '3.º "B"',
+  area: 'Comunicación',
+  bimestre: 'III Bimestre 2026',
+  fecha: '12/12/2026',
+  diasHabiles: 45,
+  competencias: [
+    { key: 'c1', code: 'C1', label: 'Se comunica oralmente' },
+    { key: 'c2', code: 'C2', label: 'Lee textos escritos' },
+    { key: 'c3', code: 'C3', label: 'Escribe diversos textos' },
+  ],
+};
+
+/* Escala oficial de calificación literal MINEDU (RVM N.º 094-2020-MINEDU) */
+const NIVEL_LOGRO = {
+  AD: 'Logro destacado',
+  A:  'Logro esperado',
+  B:  'En proceso',
+  C:  'En inicio',
+};
+
+function sugerirLogroPorNota(nota) {
+  const n = Number(nota);
+  if (!Number.isFinite(n)) return '';
+  if (n >= 18) return 'AD';
+  if (n >= 14) return 'A';
+  if (n >= 11) return 'B';
+  return 'C';
+}
+
+/* Grupos de campos configurables desde el panel "Cambiar algo" */
+const FIELD_GROUPS = [
+  { id: 'f-identidad',    label: 'Estudiante, DNI y código SIAGIE',   chips: ['Estudiante', 'DNI (8 dígitos)', 'Código SIAGIE'], defaultOn: true },
+  { id: 'f-competencias', label: 'Notas por competencia (C1, C2, C3)', chips: ['C1 Oral', 'C2 Lectura', 'C3 Escritura', 'Promedio'], defaultOn: true },
+  { id: 'f-logro',        label: 'Nivel de logro MINEDU (AD/A/B/C)',   chips: ['Nivel de logro (AD/A/B/C)'], defaultOn: true },
+  { id: 'f-asistencia',   label: 'Asistencias, faltas y tardanzas',    chips: ['Asistencias', 'Faltas', 'Tardanzas'], defaultOn: true },
+  { id: 'f-conclusion',   label: 'Conclusión descriptiva pedagógica',  chips: ['Conclusión descriptiva'], defaultOn: true },
+  { id: 'f-observacion',  label: 'Observación / cita con apoderado',   chips: ['Observación / apoderado'], defaultOn: true },
+  { id: 'f-apoderado',    label: 'Teléfono de apoderado (opcional)',   chips: ['Teléfono apoderado'], defaultOn: false, extra: true },
+  { id: 'f-conducta',     label: 'Comportamiento en aula (opcional)',  chips: ['Comportamiento'], defaultOn: false, extra: true },
+];
+
+const DOC_TYPES = [
+  { id: 'evaluacion', label: 'Registro auxiliar de evaluación (EBR · MINEDU)' },
+  { id: 'asistencia', label: 'Registro de asistencia mensual (SIAGIE)' },
+  { id: 'matricula',  label: 'Ficha única de matrícula (EBR)' },
+];
+
+const DEFAULT_RECIPES = [
+  {
+    id: 'eval-ebr',
+    title: 'Registro auxiliar de evaluación (EBR)',
+    uses: 8,
+    fieldsText: 'Estudiante · DNI · Código SIAGIE · C1/C2/C3 · Promedio · Logro AD/A/B/C · Asistencia · Conclusión descriptiva',
+    output: 'CSV SIAGIE + Word + PDF',
+    lastUsed: 'hoy, 12/12/2026',
+    docType: 'evaluacion',
+    primary: true,
+  },
+  {
+    id: 'asist-siagie',
+    title: 'Registro de asistencia mensual',
+    uses: 4,
+    fieldsText: 'Estudiante · DNI · Asistencias · Faltas justificadas/injustificadas · Tardanzas · Observaciones',
+    output: 'Excel / CSV (SIAGIE)',
+    lastUsed: '05/12/2026',
+    docType: 'asistencia',
+    primary: false,
+  },
+  {
+    id: 'matricula-ebr',
+    title: 'Ficha única de matrícula escolar',
+    uses: 2,
+    fieldsText: 'Estudiante · DNI · Grado y sección · Apoderado · Teléfono · Dirección · Condición de matrícula',
+    output: 'PDF + Word + CSV',
+    lastUsed: '18/03/2026',
+    docType: 'matricula',
+    primary: false,
+  },
+];
 
 /*
-  pa, fc, fr, temp, peso, talla: funciones vitales
-  tipo: tipo de diagnóstico (P presuntivo · D definitivo · R repetitivo, control del mismo episodio)
-  conf: confianza del código CIE-10 sugerido ('alta' | 'media')
-  doubt: campo que la IA no pudo leer (nunca se adivina)
-  blurry: la foto llega borrosa en la pantalla de subida
+  Casos clave de la demo (Perú · MINEDU):
+  - Ficha 3 (Juan Pérez Rojas): nota de C2 (Lee textos escritos) con tachón ilegible -> la IA NUNCA adivina una nota.
+  - Ficha 4 (Lucía Torres Vega): DNI con 7 dígitos ('7234519') -> Agente Validador marca error RENIEC/SIAGIE.
+  - Ficha 8 (Elena Chávez Paredes): foto borrosa al subir -> Agente Inspector pide volver a tomar.
 */
-const PATIENTS = [
-  { nombre: 'Rosa Huamán Quispe', dni: '41256873', edad: '34', sexo: 'F', hc: '004512', hora: '08:10',
-    motivo: 'Dolor de garganta y fiebre', tiempo: '2 días', pa: '110/70', fc: '92', fr: '18', temp: '38.4', peso: '61', talla: '1.56',
-    dx: 'Faringitis aguda', cie: 'J02.9', conf: 'alta', tipo: 'D',
-    tto: 'Paracetamol 500 mg tab, 1 tab VO c/8 h por 3 días', cita: '19/12/2026' },
-  { nombre: 'Carlos Mendoza Ríos', dni: '09843215', edad: '62', sexo: 'M', hc: '001877', hora: '08:25',
-    motivo: 'Control de presión arterial', tiempo: 'Crónico', pa: '150/95', fc: '76', fr: '16', temp: '36.6', peso: '84', talla: '1.68',
-    dx: 'Hipertensión esencial', cie: 'I10', conf: 'alta', tipo: 'R',
-    tto: 'Enalapril 10 mg tab, 1 tab VO c/12 h por 30 días', cita: '12/01/2027' },
-  { nombre: 'Juan Pérez Rojas', dni: '40817562', edad: '45', sexo: 'M', hc: '006240', hora: '08:50',
-    motivo: 'Nerviosismo y falta de sueño', tiempo: '3 meses', pa: '125/80', fc: '98', fr: '18', temp: '36.7', peso: '78', talla: '1.72',
-    dx: 'Trastorno de ansiedad generalizada', cie: 'F41.1', conf: 'alta', tipo: 'D',
-    tto: 'Sertralina 50 mg tab, 1 tab VO', cita: '09/01/2027',
-    doubt: { base: 'Sertralina 50 mg tab, 1 tab VO', options: ['c/8 h', 'c/12 h', 'c/24 h'], handText: 'Sertralina 50mg 1 tab VO c/' } },
-  { nombre: 'Lucía Torres Vega', dni: '7234519', edad: '28', sexo: 'F', hc: '007315', hora: '09:05',
-    motivo: 'Ardor al orinar', tiempo: '4 días', pa: '105/65', fc: '84', fr: '18', temp: '37.2', peso: '58', talla: '1.60',
-    dx: 'Infección de vías urinarias', cie: 'N39.0', conf: 'alta', tipo: 'P',
-    tto: 'Nitrofurantoína 100 mg cáps, 1 cáps VO c/6 h por 7 días', cita: '16/12/2026' },
-  { nombre: 'Pedro Salazar Núñez', dni: '15567340', edad: '55', sexo: 'M', hc: '002981', hora: '09:20',
-    motivo: 'Control de glucosa', tiempo: 'Crónico', pa: '130/85', fc: '80', fr: '16', temp: '36.5', peso: '92', talla: '1.70',
-    dx: 'Diabetes mellitus tipo 2 sin complicaciones', cie: 'E11.9', conf: 'alta', tipo: 'R',
-    tto: 'Metformina 850 mg tab, 1 tab VO c/12 h con alimentos por 30 días', cita: '12/01/2027' },
-  { nombre: 'Ana Gutiérrez Flores', dni: '72390184', edad: '19', sexo: 'F', hc: '008102', hora: '09:40',
-    motivo: 'Tos y congestión nasal', tiempo: '3 días', pa: '110/70', fc: '88', fr: '20', temp: '37.8', peso: '55', talla: '1.58',
-    dx: 'Infección aguda de vías respiratorias superiores', cie: 'J06.9', conf: 'alta', tipo: 'D',
-    tto: 'Paracetamol 500 mg tab, 1 tab VO c/8 h si hay fiebre, por 3 días', cita: '19/12/2026' },
-  { nombre: 'Miguel Ramos Castro', dni: '43901257', edad: '40', sexo: 'M', hc: '005533', hora: '10:00',
-    motivo: 'Dolor de espalda baja', tiempo: '1 semana', pa: '120/80', fc: '74', fr: '16', temp: '36.6', peso: '80', talla: '1.74',
-    dx: 'Lumbago no especificado', cie: 'M54.5', conf: 'media', tipo: 'P',
-    tto: 'Naproxeno 550 mg tab, 1 tab VO c/12 h por 5 días', cita: '19/12/2026' },
-  { nombre: 'Elena Chávez Paredes', dni: '46128930', edad: '37', sexo: 'F', hc: '006874', hora: '10:20',
-    motivo: 'Ardor en la boca del estómago', tiempo: '2 semanas', pa: '115/75', fc: '72', fr: '16', temp: '36.4', peso: '66', talla: '1.62',
-    dx: 'Gastritis no especificada', cie: 'K29.7', conf: 'alta', tipo: 'P',
-    tto: 'Omeprazol 20 mg cáps, 1 cáps VO c/24 h en ayunas por 14 días', cita: '26/12/2026', blurry: true },
-  { nombre: 'Jorge Vargas León', dni: '10473826', edad: '71', sexo: 'M', hc: '000932', hora: '10:45',
-    motivo: 'Falta de aire y silbido en el pecho', tiempo: '1 día', pa: '135/85', fc: '96', fr: '24', temp: '36.8', peso: '70', talla: '1.65',
-    dx: 'Asma no especificada', cie: 'J45.9', conf: 'alta', tipo: 'R',
-    tto: 'Salbutamol 100 mcg inhalador, 2 puff inhalado c/6 h si hay crisis', cita: '19/12/2026' },
-  { nombre: 'Sofía Medina Ortiz', dni: '75012348', edad: '24', sexo: 'F', hc: '009210', hora: '11:10',
-    motivo: 'Tristeza y desánimo', tiempo: '1 mes', pa: '105/70', fc: '70', fr: '16', temp: '36.5', peso: '52', talla: '1.55',
-    dx: 'Episodio depresivo no especificado', cie: 'F32.9', conf: 'media', tipo: 'P',
-    tto: 'Interconsulta a psicología', cita: '26/12/2026' },
-  { nombre: 'Raúl Castillo Díaz', dni: '44782109', edad: '50', sexo: 'M', hc: '004078', hora: '11:35',
-    motivo: 'Diarrea y dolor abdominal', tiempo: '2 días', pa: '110/70', fc: '90', fr: '18', temp: '37.4', peso: '77', talla: '1.69',
-    dx: 'Diarrea y gastroenteritis de presunto origen infeccioso', cie: 'A09', conf: 'alta', tipo: 'D',
-    tto: 'Sales de rehidratación oral, 1 sobre en 1 L de agua, VO a libre demanda por 3 días', cita: '15/12/2026' },
-  { nombre: 'Carmen Rojas Silva', dni: '08261957', edad: '66', sexo: 'F', hc: '001455', hora: '12:00',
-    motivo: 'Picazón y piel seca en los brazos', tiempo: '1 mes', pa: '140/85', fc: '76', fr: '16', temp: '36.6', peso: '68', talla: '1.57',
-    dx: 'Dermatitis atópica', cie: 'L20.9', conf: 'alta', tipo: 'D',
-    tto: 'Hidrocortisona 1% crema, aplicar vía tópica c/12 h por 7 días', cita: '26/12/2026' },
+const STUDENTS = [
+  {
+    id: 'est-1',
+    nombre: 'Rosa Huamán Quispe',
+    dni: '74125683',
+    codigo: '2026-03B-01',
+    grado: '3.º "B"',
+    hora: '08:10',
+    c1: '18', c2: '19', c3: '18', promedio: '18',
+    logro: 'AD', conf: 'alta',
+    asistencias: '44', faltas: '0', tardanzas: '1',
+    conclusion: 'Argumenta con claridad y produce textos críticos bien estructurados con vocabulario preciso.',
+    observacion: 'Felicitación en agenda escolar',
+    apoderadoTel: '987654321',
+    conducta: 'Muy buena',
+  },
+  {
+    id: 'est-2',
+    nombre: 'Carlos Mendoza Ccahuana',
+    dni: '70984321',
+    codigo: '2026-03B-02',
+    grado: '3.º "B"',
+    hora: '08:22',
+    c1: '15', c2: '16', c3: '15', promedio: '15',
+    logro: 'A', conf: 'alta',
+    asistencias: '42', faltas: '2', tardanzas: '1',
+    conclusion: 'Comprende textos expositivos y redacta resúmenes coherentes cumpliendo los criterios del grado.',
+    observacion: 'Sin observaciones',
+    apoderadoTel: '984112233',
+    conducta: 'Buena',
+  },
+  {
+    id: 'est-3',
+    nombre: 'Juan Pérez Rojas',
+    dni: '74081756',
+    codigo: '2026-03B-03',
+    grado: '3.º "B"',
+    hora: '08:40',
+    c1: '14', c2: '', c3: '13', promedio: '13',
+    logro: 'B', conf: 'media',
+    asistencias: '40', faltas: '3', tardanzas: '2',
+    conclusion: 'Participa en exposiciones orales; requiere reforzar la comprensión inferencial de textos largos.',
+    observacion: 'Entregar ficha de refuerzo de lectura',
+    apoderadoTel: '991223344',
+    conducta: 'Buena',
+    doubt: {
+      field: 'c2',
+      label: 'Nota de C2 (Lee textos escritos)',
+      prompt: 'No pude leer bien la nota de C2 (está tachada en el registro). Confírmala.',
+      cropLabel: 'Recorte del registro · Competencia C2 (Lectura)',
+      handText: 'C2: ',
+      options: [
+        { label: '12 (B)',  value: '12' },
+        { label: '14 (A)',  value: '14' },
+        { label: '15 (A)',  value: '15' },
+        { label: '10 (C)',  value: '10' },
+      ],
+    },
+  },
+  {
+    id: 'est-4',
+    nombre: 'Lucía Torres Vega',
+    dni: '7234519',
+    codigo: '2026-03B-04',
+    grado: '3.º "B"',
+    hora: '08:55',
+    c1: '16', c2: '17', c3: '16', promedio: '16',
+    logro: 'A', conf: 'alta',
+    asistencias: '45', faltas: '0', tardanzas: '0',
+    conclusion: 'Identifica ideas principales e infiere el propósito comunicativo del autor con autonomía.',
+    observacion: 'Asistencia perfecta',
+    apoderadoTel: '976543210',
+    conducta: 'Muy buena',
+    demoFixDni: '72345190',
+  },
+  {
+    id: 'est-5',
+    nombre: 'Diego Mamani Condori',
+    dni: '75567340',
+    codigo: '2026-03B-05',
+    grado: '3.º "B"',
+    hora: '09:10',
+    c1: '12', c2: '11', c3: '12', promedio: '12',
+    logro: 'B', conf: 'alta',
+    asistencias: '39', faltas: '4', tardanzas: '2',
+    conclusion: 'En proceso de organizar sus argumentos por escrito; mejora cuando trabaja con esquemas guiados.',
+    observacion: 'Citar a apoderado el 18/12',
+    apoderadoTel: '951234567',
+    conducta: 'Regular',
+  },
+  {
+    id: 'est-6',
+    nombre: 'Camila Gutiérrez Flores',
+    dni: '72390184',
+    codigo: '2026-03B-06',
+    grado: '3.º "B"',
+    hora: '09:25',
+    c1: '19', c2: '18', c3: '19', promedio: '19',
+    logro: 'AD', conf: 'alta',
+    asistencias: '44', faltas: '1', tardanzas: '0',
+    conclusion: 'Destaca en debate oral y redacción de ensayos argumentativos con fuentes verificadas.',
+    observacion: 'Propuesta para concurso de lectura',
+    apoderadoTel: '982334455',
+    conducta: 'Muy buena',
+  },
+  {
+    id: 'est-7',
+    nombre: 'Miguel Ramos Castro',
+    dni: '73901257',
+    codigo: '2026-03B-07',
+    grado: '3.º "B"',
+    hora: '09:45',
+    c1: '10', c2: '09', c3: '10', promedio: '10',
+    logro: 'C', conf: 'media',
+    asistencias: '35', faltas: '8', tardanzas: '2',
+    conclusion: 'Presenta dificultades para identificar ideas centrales y redactar párrafos con cohesión; requiere acompañamiento pedagógico.',
+    observacion: 'Plan de recuperación pedagógica',
+    apoderadoTel: '945678901',
+    conducta: 'Regular',
+  },
+  {
+    id: 'est-8',
+    nombre: 'Elena Chávez Paredes',
+    dni: '76128930',
+    codigo: '2026-03B-08',
+    grado: '3.º "B"',
+    hora: '10:05',
+    c1: '15', c2: '15', c3: '16', promedio: '15',
+    logro: 'A', conf: 'alta',
+    asistencias: '43', faltas: '1', tardanzas: '1',
+    conclusion: 'Lee y analiza textos narrativos con fluidez, empleando conectores adecuados en sus producciones.',
+    observacion: 'Sin observaciones',
+    apoderadoTel: '965432189',
+    conducta: 'Buena',
+    blurry: true,
+  },
+  {
+    id: 'est-9',
+    nombre: 'Jorge Vargas Apaza',
+    dni: '70473826',
+    codigo: '2026-03B-09',
+    grado: '3.º "B"',
+    hora: '10:20',
+    c1: '13', c2: '12', c3: '13', promedio: '13',
+    logro: 'B', conf: 'alta',
+    asistencias: '41', faltas: '2', tardanzas: '2',
+    conclusion: 'Expresa sus ideas con apoyo visual; continúa fortaleciendo ortografía y puntuación.',
+    observacion: 'Revisión de cuaderno semanal',
+    apoderadoTel: '934567890',
+    conducta: 'Buena',
+  },
+  {
+    id: 'est-10',
+    nombre: 'Sofía Medina Ortiz',
+    dni: '75012348',
+    codigo: '2026-03B-10',
+    grado: '3.º "B"',
+    hora: '10:40',
+    c1: '17', c2: '17', c3: '16', promedio: '17',
+    logro: 'A', conf: 'media',
+    asistencias: '44', faltas: '1', tardanzas: '0',
+    conclusion: 'Interpreta información implícita en textos informativos y sustenta sus opiniones con respeto.',
+    observacion: 'Sin observaciones',
+    apoderadoTel: '977889900',
+    conducta: 'Muy buena',
+  },
+  {
+    id: 'est-11',
+    nombre: 'Raúl Castillo Díaz',
+    dni: '74782109',
+    codigo: '2026-03B-11',
+    grado: '3.º "B"',
+    hora: '11:00',
+    c1: '14', c2: '15', c3: '14', promedio: '14',
+    logro: 'A', conf: 'alta',
+    asistencias: '42', faltas: '3', tardanzas: '0',
+    conclusion: 'Cumple las metas de lectura y escritura del bimestre manteniendo buena coherencia textual.',
+    observacion: 'Sin observaciones',
+    apoderadoTel: '923456781',
+    conducta: 'Buena',
+  },
+  {
+    id: 'est-12',
+    nombre: 'Carmen Rojas Silva',
+    dni: '78261957',
+    codigo: '2026-03B-12',
+    grado: '3.º "B"',
+    hora: '11:20',
+    c1: '18', c2: '18', c3: '19', promedio: '18',
+    logro: 'AD', conf: 'alta',
+    asistencias: '45', faltas: '0', tardanzas: '0',
+    conclusion: 'Demuestra dominio sobresaliente en las tres competencias comunicativas y liderazgo en trabajo grupal.',
+    observacion: 'Cuadro de mérito bimestral',
+    apoderadoTel: '912345678',
+    conducta: 'Muy buena',
+  },
 ];
 
-/* Orden en que el agente registra en la historia clínica (índices de PATIENTS).
-   Rosa ya aparece guardada; luego Juan, el caso que la doctora acaba de confirmar. */
+/* Orden en que el agente captura en SIAGIE (prueba):
+   Rosa ya aparece registrada; luego Juan, el caso cuya nota acaba de confirmar la docente. */
 const AGENT_ORDER = [0, 2, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11];
